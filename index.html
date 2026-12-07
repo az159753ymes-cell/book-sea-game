@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#092a42"><title>航向書海｜第三關</title>
+  <meta name="description" content="滑動投鏢選書，踏上四象限，挑戰60秒閱讀生存賽。">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="darts.css?v=2">
+</head>
+<body>
+<div class="sea-bg" aria-hidden="true"><div class="stars"></div><div class="horizon"></div><div class="wave wave-one"></div><div class="wave wave-two"></div></div>
+<header class="topbar">
+  <button class="brand" id="home" aria-label="回到投鏢選書"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v29M22 7 7 29h15M27 12l14 17H27M5 34h38L34 43H15z"/></svg><span>航向書海<small>閱讀冒險 · 第三關</small></span></button>
+  <div class="top-actions"><button id="sound" class="icon-button" aria-label="關閉音效" aria-pressed="true">♪</button><button id="fullscreen" class="icon-button" aria-label="切換全螢幕">⛶</button></div>
+</header>
+<main>
+  <section id="dart-screen" class="screen dart-screen">
+    <div class="section-heading"><div><div class="eyebrow">第三關 · 投鏢選書</div><h2>一鏢，決定你的挑戰。</h2></div><button class="quiet" id="reshuffle">重新配置圓盤</button></div>
+    <div class="dart-arena" id="arena">
+      <div class="room-wall" aria-hidden="true"></div><div class="spotlight" aria-hidden="true"></div><div class="room-floor" aria-hidden="true"></div>
+      <div class="distance-marker" aria-hidden="true"><span>投擲距離</span><strong>5<small>m</small></strong><div class="distance-ticks"></div></div>
+      <div class="target-rig"><div class="board-frame" id="board-frame"><svg id="board" viewBox="0 0 700 700" role="img" aria-label="十本書的不旋轉投鏢圓盤"></svg><div id="aim-reticle" class="aim-reticle" hidden></div><div id="impact" class="impact" hidden></div><div id="dart-shadow" class="dart-shadow" hidden></div></div><div class="target-mount" aria-hidden="true"></div></div>
+      <aside class="book-key" id="book-key" aria-label="圓盤書籍"></aside>
+      <div class="power-meter" id="power-meter" hidden><span>投擲力道</span><div class="power-track"><div id="power-fill"></div></div></div>
+      <div class="hand-rig" id="hand-rig" aria-hidden="true"><img id="held-dart" class="held-dart" src="assets/dart.svg" alt=""><img class="throw-hand" src="assets/hand.svg" alt=""></div>
+      <div id="flying-dart" class="flying-dart" hidden aria-hidden="true"><img src="assets/dart.svg" alt=""></div>
+      <div id="launch" class="launch" role="button" tabindex="0" aria-label="投擲區：按住向前滑動投出飛鏢"><div class="throw-line"></div><span class="swipe-icon" aria-hidden="true">↑</span><span id="throw-hint">按住飛鏢，向前滑動後放開</span></div>
+      <div class="dart-toast" id="dart-message" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="ready" class="screen ready" hidden><div class="eyebrow">書籍已選定</div><div class="selected-book" aria-hidden="true"><span>▤</span></div><h2 id="ready-title"></h2><p>選手與智囊團，請就位。</p><div class="ready-stats"><div><strong>60</strong><span>秒</span></div><div><strong>1</strong><span>題 1 分</span></div><div><strong id="ready-count"></strong><span>題可挑戰</span></div></div><button class="primary large" id="start-round">開始挑戰</button><button class="quiet" id="rethrow">重新投鏢</button></section>
+  <section id="quiz" class="screen quiz" hidden>
+    <div class="quiz-meta"><div><span id="quiz-book"></span><small id="question-number"></small></div><div class="score-pill">得分 <strong id="score">0</strong></div><div class="timer" id="timer" role="timer" aria-label="剩餘秒數">60<small>秒</small></div></div>
+    <div class="time-track"><div id="time-fill"></div></div><div class="question-wrap"><span class="question-marker">Q</span><h2 id="question"></h2></div>
+    <div class="quadrants" id="quadrants"></div>
+    <div class="answer-strip" id="answer-strip" hidden></div>
+    <div class="judge-bar"><span id="phase-hint">⚑ 舉旗就定格</span><div id="judge-actions"></div><button id="eliminated" class="danger-quiet">選手全滅</button></div>
+  </section>
+  <section id="result" class="screen result" hidden><div class="eyebrow">本輪航行完成</div><div class="medal" aria-hidden="true">⚑</div><h2 id="result-reason"></h2><div class="final-score"><strong id="final-score">0</strong><span>分</span></div><p id="result-book"></p><button id="again" class="primary large">再出發 · 投鏢選書</button></section>
+</main>
+<dialog id="confirm-dialog" class="confirm-dialog"><h2 id="confirm-title">離開這一輪？</h2><p id="confirm-text">本輪進度將不保留。</p><div><button id="confirm-no" class="secondary">繼續挑戰</button><button id="confirm-yes" class="primary">確定離開</button></div></dialog>
+<script src="data.js"></script><script src="engine.js?v=2"></script><script src="app.js?v=2"></script>
+</body></html>
