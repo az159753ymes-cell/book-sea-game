@@ -1,21 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 330">
-<defs>
- <linearGradient id="steel"><stop stop-color="#28313a"/><stop offset=".3" stop-color="#c4d5df"/><stop offset=".48" stop-color="#fff"/><stop offset=".64" stop-color="#8d9da8"/><stop offset="1" stop-color="#303c49"/></linearGradient>
- <linearGradient id="brass"><stop stop-color="#62472a"/><stop offset=".25" stop-color="#d5af65"/><stop offset=".48" stop-color="#fff0b6"/><stop offset=".72" stop-color="#a18446"/><stop offset="1" stop-color="#493b27"/></linearGradient>
- <linearGradient id="fin"><stop stop-color="#742f30"/><stop offset=".55" stop-color="#e26853"/><stop offset="1" stop-color="#ffab79"/></linearGradient>
- <linearGradient id="fin2"><stop stop-color="#a93934"/><stop offset=".5" stop-color="#ed7457"/><stop offset="1" stop-color="#8a3834"/></linearGradient>
- <pattern id="grip" width="9" height="8" patternUnits="userSpaceOnUse"><path d="M0 0l9 8M9 0 0 8" stroke="#30281c" stroke-opacity=".4" stroke-width="1.2"/></pattern>
-</defs>
-<!-- The very top is the physical tip; placement and collision share this anchor. -->
-<path d="M50 0 54 83H46Z" fill="url(#steel)"/>
-<path d="M47 67h6v24h-6z" fill="url(#brass)"/>
-<path d="M46 82h8q7 4 8 13v83q-2 12-12 14-10-2-12-14V95q1-9 8-13z" fill="url(#brass)" stroke="#574b36"/>
-<path d="M39 99h22v71H39z" fill="url(#grip)"/>
-<g stroke="#50412e" stroke-width="2"><path d="M40 93h20M39 99h22M39 107h22M39 162h22M39 170h22M41 178h18"/></g>
-<path d="M46 189h8v66h-8z" fill="url(#steel)"/>
-<path d="M49 215 9 264 15 322 49 293z" fill="url(#fin)" stroke="#f5ba8b" stroke-width="1"/>
-<path d="M51 215 91 264 85 322 51 293z" fill="url(#fin2)" stroke="#f9b08b" stroke-width="1"/>
-<path d="M50 218 41 277 50 326 59 277z" fill="#efa479" stroke="#ffe0b0"/>
-<g fill="none" stroke="#fff0d1" stroke-opacity=".5"><path d="m17 274 28-34M21 305l24-25M83 274l-28-34M79 305l-24-25"/></g>
-<path d="M50 213v115" stroke="#384c57" stroke-width="3"/>
+<path d="M50 1 57 76H43Z" fill="#95a9c7" stroke="#466084" stroke-width="3" stroke-linejoin="round"/>
+<rect x="35" y="73" width="30" height="111" rx="15" fill="#ffcc62" stroke="#bc7a34" stroke-width="4"/>
+<path d="M44 87v69" stroke="#fff2ba" stroke-width="5" stroke-linecap="round"/>
+<path d="M37 110h26m-26 17h26m-26 17h26m-24 17h22" stroke="#e7a548" stroke-width="4"/>
+<path d="M45 184h10v53H45z" fill="#7bc8e3" stroke="#426a93" stroke-width="3"/>
+<path d="M49 218 6 269 15 319 49 288z" fill="#ff8e95" stroke="#ba5d76" stroke-width="4" stroke-linejoin="round"/>
+<path d="M51 218 94 269 85 319 51 288z" fill="#92d9ee" stroke="#4e91af" stroke-width="4" stroke-linejoin="round"/>
+<path d="M50 221 40 278 50 326 60 278z" fill="#ffe7a2" stroke="#d8a456" stroke-width="3" stroke-linejoin="round"/>
+<path d="m19 277 22-26m40 26-22-26" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
 </svg>

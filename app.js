@@ -4,8 +4,8 @@
   const $ = id => document.getElementById(id);
   const {Game, makeSectors, hitSector, dartLanding} = BookSea;
   const game = new Game();
-  const colors = ['#2f7281','#8e5b50','#64668c','#397d73','#9b7440','#496a97','#775e86','#858144','#337b8b','#8c6657'];
-  const quadColors = ['#287f9f','#b47c30','#3f8c69','#95638f'];
+  const colors = ['#ffd978','#b9a5ee','#8ddbd2','#ffb2a7','#98cffa','#f4b8dd','#abe1ad','#ffca93','#aebbf5','#c6e77c'];
+  const quadColors = ['#83cefa','#ffd064','#89d6ac','#bea1ef'];
   let sectors = makeSectors(BOOKS), screen = 'dart-screen', selected = null, gesture = null, busy = false;
   let soundEnabled = true, audioContext, pendingConfirm, lastPhase, lastSecond = 60;
   const active = () => ['playing','frozen','revealed'].includes(game.phase);
@@ -65,45 +65,30 @@
   }
   function drawBoard() {
     const board=$('board');board.replaceChildren();$('book-key').replaceChildren();
-    const defs=svg('defs',{});
-    defs.innerHTML=`<radialGradient id="board-rim" cx="35%" cy="22%" r="80%"><stop stop-color="#d3d2bc"/><stop offset=".18" stop-color="#5d6665"/><stop offset=".4" stop-color="#19282c"/><stop offset=".76" stop-color="#37484b"/><stop offset="1" stop-color="#111c20"/></radialGradient>
-      <linearGradient id="wire" x2=".8" y2="1"><stop stop-color="#fcf2cc"/><stop offset=".45" stop-color="#a89a74"/><stop offset="1" stop-color="#4a4940"/></linearGradient>
-      <radialGradient id="surface-light" cx="45%" cy="20%" r="90%"><stop stop-color="#ffeabb" stop-opacity=".17"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
-      <filter id="sisal"><feTurbulence baseFrequency=".56" numOctaves="3" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
-      <pattern id="fibers" width="8" height="10" patternUnits="userSpaceOnUse"><path d="m1 0 1 4m4-2 1 6M0 9h3" stroke="#fff0c1" stroke-opacity=".16" stroke-width=".7"/><path d="M3 4v5M7 0v4" stroke="#041d25" stroke-opacity=".4" stroke-width=".6"/></pattern>`;
-    board.append(defs);
-    board.append(svg('circle',{cx:350,cy:355,r:345,fill:'#070f13'}));
-    board.append(svg('circle',{cx:350,cy:350,r:343,fill:'url(#board-rim)',stroke:'#9ba4a1','stroke-width':1}));
-    board.append(svg('circle',{cx:350,cy:350,r:324,fill:'#122a30',stroke:'#d7c397','stroke-width':2}));
-    const surfaces=svg('g',{}),labels=svg('g',{});
+    // A simple colourful wheel, with no dartboard rings or target markings.
+    board.append(svg('circle',{cx:350,cy:356,r:338,fill:'#c5b9ee'}));
+    board.append(svg('circle',{cx:350,cy:350,r:336,fill:'#fff',stroke:'#a99bd2','stroke-width':3}));
+    const labels=svg('g',{});
     sectors.forEach((s,i)=>{
-      const r=314, x1=350+r*Math.cos(s.start), y1=350+r*Math.sin(s.start), x2=350+r*Math.cos(s.end), y2=350+r*Math.sin(s.end);
-      const path=svg('path',{d:`M350 350 L${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2} Z`,fill:colors[i],stroke:'url(#wire)','stroke-width':2.5,class:'book-sector'});
-      path.append(svg('title',{},s.book.title));surfaces.append(path);
-      const mid=(s.start+s.end)/2, tx=350+219*Math.cos(mid),ty=350+219*Math.sin(mid);
-      // Wrap book names in each stationary wedge. Full names also appear in the key.
-      const chars=Array.from(s.book.title), lines=[];
+      const r=314,x1=350+r*Math.cos(s.start),y1=350+r*Math.sin(s.start),x2=350+r*Math.cos(s.end),y2=350+r*Math.sin(s.end);
+      const path=svg('path',{d:`M350 350 L${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2} Z`,fill:colors[i],stroke:'#fff','stroke-width':5,class:'book-sector'});
+      path.append(svg('title',{},s.book.title));board.append(path);
+      const mid=(s.start+s.end)/2,tx=350+217*Math.cos(mid),ty=350+217*Math.sin(mid);
+      const chars=Array.from(s.book.title),lines=[];
       while(chars.length)lines.push(chars.splice(0,4).join(''));
-      const label=svg('text',{x:tx,y:ty-(lines.length-1)*12,'text-anchor':'middle',fill:'#fff6dc','font-size':22,'font-weight':600});
+      const label=svg('text',{x:tx,y:ty-(lines.length-1)*12,'text-anchor':'middle',fill:'#314366','font-size':23,'font-weight':700});
       lines.forEach((line,j)=>label.append(svg('tspan',{x:tx,dy:j?26:0},line)));labels.append(label);
-      const nx=350+110*Math.cos(mid),ny=350+110*Math.sin(mid);
-      labels.append(svg('text',{x:nx,y:ny+7,'text-anchor':'middle',fill:'#f8e7b8','font-size':21,'font-weight':700},String(i+1).padStart(2,'0')));
+      const nx=350+107*Math.cos(mid),ny=350+107*Math.sin(mid);
+      labels.append(svg('circle',{cx:nx,cy:ny,r:21,fill:'#fff',opacity:.75}));
+      labels.append(svg('text',{x:nx,y:ny+7,'text-anchor':'middle',fill:'#3d4d70','font-size':20,'font-weight':700},String(i+1).padStart(2,'0')));
       const key=document.createElement('div'),n=document.createElement('b'),t=document.createElement('span');
-      key.style.setProperty('--book-color',colors[i]);key.dataset.book=s.book.id;n.textContent=String(i+1).padStart(2,'0');t.textContent=s.book.title;key.append(n,t);$('book-key').append(key);
+      key.style.setProperty('--book-color',colors[i]);key.dataset.book=s.book.id;
+      n.textContent=String(i+1).padStart(2,'0');t.textContent=s.book.title;key.append(n,t);$('book-key').append(key);
     });
-    board.append(surfaces);
-    board.append(svg('circle',{cx:350,cy:350,r:313,fill:'#bda570',filter:'url(#sisal)',opacity:.17,'pointer-events':'none'}));
-    board.append(svg('circle',{cx:350,cy:350,r:313,fill:'url(#fibers)','pointer-events':'none'}));
-    board.append(svg('circle',{cx:350,cy:350,r:314,fill:'url(#surface-light)','pointer-events':'none'}));
-    for(const r of [152,291,314])board.append(svg('circle',{cx:350,cy:350,r,fill:'none',stroke:'url(#wire)','stroke-width':r===314?3:1.3,opacity:.7}));
     board.append(labels);
-    for(const a of [-Math.PI/2,Math.PI/2]){
-      const x=350+333*Math.cos(a),y=350+333*Math.sin(a);
-      board.append(svg('circle',{cx:x,cy:y,r:4,fill:'#8e9d9d',stroke:'#0c191e','stroke-width':1}));
-      board.append(svg('path',{d:`M${x-2} ${y+1}l4-2`,stroke:'#293438','stroke-width':1.5}));
-    }
-    board.append(svg('circle',{cx:350,cy:350,r:47,fill:'#163e48',stroke:'url(#wire)','stroke-width':3}));
-    board.append(svg('path',{d:'M350 319 L358 342 L381 350 L358 358 L350 381 L342 358 L319 350 L342 342 Z',fill:'#f5ce85'}));
+    board.append(svg('circle',{cx:350,cy:350,r:47,fill:'#fff',stroke:'#b9ace0','stroke-width':3}));
+    board.append(svg('path',{d:'M321 333q14-6 29 4 15-10 29-4v34q-14-6-29 4-15-10-29-4z',fill:'#a7d8ff',stroke:'#5475aa','stroke-width':3,'stroke-linejoin':'round'}));
+    board.append(svg('path',{d:'M350 338v32M328 343q9-2 16 3M328 351q9-2 16 3M357 346q8-5 15-3M357 354q8-5 15-3',fill:'none',stroke:'#5475aa','stroke-width':2.5,'stroke-linecap':'round'}));
   }
   $('reshuffle').onclick=()=>{if(busy)return;sectors=makeSectors(BOOKS);drawBoard();$('dart-message').textContent='圓盤已重新配置';};
   function beginGesture(e) {
@@ -134,7 +119,7 @@
   $('hand-rig').addEventListener('pointerup',e=>{
     if(!gesture||gesture.id!==e.pointerId)return;
     const start={x:gesture.x,y:gesture.y},end={x:e.clientX,y:e.clientY},duration=performance.now()-gesture.time;clearGesture();
-    if(end.y>start.y-20){$('dart-message').textContent='從投擲區向前滑，再試一次。';return;}
+    if(end.y>start.y-20){$('dart-message').textContent='向前滑動飛鏢，再試一次。';return;}
     const rect=$('board').getBoundingClientRect();
     throwDart(dartLanding(start,end,rect.width,rect.height,duration));
   });
@@ -184,7 +169,7 @@
     requestAnimationFrame(flight);
   }
   function whoosh(){noise(.27,.12,1800);}
-  function impactSound(hit){noise(hit ? .14 : .09,hit ? .2 : .08,hit ? 620 : 2200);tone(hit ? 145 : 190,.16,.05);}
+  function impactSound(hit){tone(hit ? 880 : 330,.14,.065);if(hit)setTimeout(()=>tone(1174,.16,.05),90);}
   function noise(length,volume,cutoff){
     if(!soundEnabled)return;
     try{

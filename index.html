@@ -2,10 +2,10 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#092a42"><title>航向書海｜第三關</title>
+  <meta name="theme-color" content="#eaf8ff"><title>航向書海｜第三關</title>
   <meta name="description" content="滑動投鏢選書，踏上四象限，挑戰60秒閱讀生存賽。">
-  <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="darts.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="darts.css?v=4">
 </head>
 <body>
 <div class="sea-bg" aria-hidden="true"><div class="stars"></div><div class="horizon"></div><div class="wave wave-one"></div><div class="wave wave-two"></div></div>
@@ -16,11 +16,11 @@
 <main>
   <section id="dart-screen" class="screen dart-screen">
     <div class="dart-arena" id="arena">
-      <div class="room-wall" aria-hidden="true"></div><div class="spotlight" aria-hidden="true"></div><div class="room-floor" aria-hidden="true"></div>
-      <div class="target-rig"><div class="board-frame" id="board-frame"><svg id="board" viewBox="0 0 700 700" role="img" aria-label="十本書的不旋轉投鏢圓盤"></svg><div id="aim-reticle" class="aim-reticle" hidden></div><div id="impact" class="impact" hidden></div><div id="dart-shadow" class="dart-shadow" hidden></div></div><div class="target-mount" aria-hidden="true"></div></div>
+      <div class="game-bubbles" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="target-rig"><div class="board-frame" id="board-frame"><svg id="board" viewBox="0 0 700 700" role="img" aria-label="十本書的不旋轉投鏢圓盤"></svg><div id="aim-reticle" class="aim-reticle" hidden></div><div id="impact" class="impact" hidden></div><div id="dart-shadow" class="dart-shadow" hidden></div></div></div>
       <aside class="book-key" id="book-key" aria-label="圓盤書籍"></aside>
       <div class="power-meter" id="power-meter" hidden><span>投擲力道</span><div class="power-track"><div id="power-fill"></div></div></div>
-      <div class="hand-rig" id="hand-rig" role="button" tabindex="0" aria-label="飛鏢：按住向前滑動投擲"><img id="held-dart" class="held-dart" src="assets/dart.svg" alt=""><img class="throw-hand" src="assets/hand.svg" alt=""></div>
+      <div class="hand-rig" id="hand-rig" role="button" tabindex="0" aria-label="飛鏢：按住向前滑動投擲"><img id="held-dart" class="held-dart" src="assets/dart.svg" alt=""></div>
       <div id="flying-dart" class="flying-dart" hidden aria-hidden="true"><img src="assets/dart.svg" alt=""></div>
       <div class="dart-toast" id="dart-message" role="status" aria-live="polite"></div>
     </div>
@@ -36,5 +36,5 @@
   <section id="result" class="screen result" hidden><div class="eyebrow">本輪航行完成</div><div class="medal" aria-hidden="true">⚑</div><h2 id="result-reason"></h2><div class="final-score"><strong id="final-score">0</strong><span>分</span></div><p id="result-book"></p><button id="again" class="primary large">再出發 · 投鏢選書</button></section>
 </main>
 <dialog id="confirm-dialog" class="confirm-dialog"><h2 id="confirm-title">離開這一輪？</h2><p id="confirm-text">本輪進度將不保留。</p><div><button id="confirm-no" class="secondary">繼續挑戰</button><button id="confirm-yes" class="primary">確定離開</button></div></dialog>
-<script src="data.js"></script><script src="engine.js?v=3"></script><script src="app.js?v=3"></script>
+<script src="data.js"></script><script src="engine.js?v=4"></script><script src="app.js?v=4"></script>
 </body></html>
