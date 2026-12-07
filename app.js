@@ -56,7 +56,7 @@
     selected=null;$('flying-dart').hidden=true;$('impact').hidden=true;$('dart-shadow').hidden=true;
     $('dart-message').textContent='';$('arena').classList.remove('has-hit','throwing','aiming');
     $('hand-rig').style.transform='';$('hand-rig').hidden=false;
-    $('throw-hint').textContent='按住飛鏢，向前滑動後放開';drawBoard();show('dart-screen');$('arena').scrollTop=0;
+    drawBoard();show('dart-screen');$('arena').scrollTop=0;
   }
   function svg(tag,attrs,text) {
     const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -110,13 +110,12 @@
     if(busy||gesture)return;
     if(e.pointerType==='mouse'&&e.button!==0)return;
     e.preventDefault();
-    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now()};$('launch').setPointerCapture(e.pointerId);
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now()};$('hand-rig').setPointerCapture(e.pointerId);
     $('arena').classList.add('aiming');$('power-meter').hidden=false;
-    $('throw-hint').textContent='向前滑動，放開投出';tone(330,.06,.025);
+    tone(330,.06,.025);
   }
-  $('launch').addEventListener('pointerdown',beginGesture);
   $('hand-rig').addEventListener('pointerdown',beginGesture);
-  $('launch').addEventListener('pointermove',e=>{
+  $('hand-rig').addEventListener('pointermove',e=>{
     if(!gesture||gesture.id!==e.pointerId)return;
     const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
     const rect=$('board').getBoundingClientRect(),point=dartLanding(gesture,{x:e.clientX,y:e.clientY},rect.width,rect.height,performance.now()-gesture.time);
@@ -128,11 +127,11 @@
   });
   function clearGesture(){
     gesture=null;$('arena').classList.remove('aiming');$('aim-reticle').hidden=true;$('power-meter').hidden=true;
-    $('hand-rig').style.transform='';$('throw-hint').textContent='按住飛鏢，向前滑動後放開';
+    $('hand-rig').style.transform='';
   }
-  $('launch').addEventListener('pointercancel',clearGesture);
-  $('launch').addEventListener('lostpointercapture',()=>{if(gesture)clearGesture();});
-  $('launch').addEventListener('pointerup',e=>{
+  $('hand-rig').addEventListener('pointercancel',clearGesture);
+  $('hand-rig').addEventListener('lostpointercapture',()=>{if(gesture)clearGesture();});
+  $('hand-rig').addEventListener('pointerup',e=>{
     if(!gesture||gesture.id!==e.pointerId)return;
     const start={x:gesture.x,y:gesture.y},end={x:e.clientX,y:e.clientY},duration=performance.now()-gesture.time;clearGesture();
     if(end.y>start.y-20){$('dart-message').textContent='從投擲區向前滑，再試一次。';return;}
@@ -140,7 +139,7 @@
     throwDart(dartLanding(start,end,rect.width,rect.height,duration));
   });
   // Keyboard access uses an oscillating aim point; touch play always uses the swipe.
-  $('launch').addEventListener('keydown',e=>{
+  $('hand-rig').addEventListener('keydown',e=>{
     if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(busy)return;
     const a=performance.now()/700;throwDart({x:Math.cos(a)*.72,y:Math.sin(a)*.72});
   });
