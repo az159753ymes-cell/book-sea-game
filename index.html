@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#eaf8ff"><title>航向書海｜第三關</title>
   <meta name="description" content="滑動投鏢選書，踏上四象限，挑戰60秒閱讀生存賽。">
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="darts.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="darts.css?v=5">
 </head>
 <body>
 <div class="sea-bg" aria-hidden="true"><div class="stars"></div><div class="horizon"></div><div class="wave wave-one"></div><div class="wave wave-two"></div></div>
@@ -25,7 +25,7 @@
       <div class="dart-toast" id="dart-message" role="status" aria-live="polite"></div>
     </div>
   </section>
-  <section id="ready" class="screen ready" hidden><div class="eyebrow">書籍已選定</div><div class="selected-book" aria-hidden="true"><span>▤</span></div><h2 id="ready-title"></h2><p>選手與智囊團，請就位。</p><div class="ready-stats"><div><strong>60</strong><span>秒</span></div><div><strong>1</strong><span>題 1 分</span></div><div><strong id="ready-count"></strong><span>題可挑戰</span></div></div><button class="primary large" id="start-round">開始挑戰</button><button class="quiet" id="rethrow">重新投鏢</button></section>
+  <section id="ready" class="screen ready" hidden><div class="eyebrow">書籍已選定</div><div class="selected-book" aria-hidden="true"><span>▤</span></div><h2 id="ready-title"></h2><p>選手與智囊團，請就位。</p><div class="ready-stats"><div><strong>60</strong><span>秒</span></div><div><strong>1</strong><span>題 1 分</span></div><div><strong id="ready-count"></strong><span>題可挑戰</span></div></div><button class="primary large" id="start-round">開始答題</button><button class="quiet" id="rethrow">重新投鏢</button></section>
   <section id="quiz" class="screen quiz" hidden>
     <div class="quiz-meta"><div><span id="quiz-book"></span><small id="question-number"></small></div><div class="score-pill">得分 <strong id="score">0</strong></div><div class="timer" id="timer" role="timer" aria-label="剩餘秒數">60<small>秒</small></div></div>
     <div class="time-track"><div id="time-fill"></div></div><div class="question-wrap"><span class="question-marker">Q</span><h2 id="question"></h2></div>
@@ -36,5 +36,5 @@
   <section id="result" class="screen result" hidden><div class="eyebrow">本輪航行完成</div><div class="medal" aria-hidden="true">⚑</div><h2 id="result-reason"></h2><div class="final-score"><strong id="final-score">0</strong><span>分</span></div><p id="result-book"></p><button id="again" class="primary large">再出發 · 投鏢選書</button></section>
 </main>
 <dialog id="confirm-dialog" class="confirm-dialog"><h2 id="confirm-title">離開這一輪？</h2><p id="confirm-text">本輪進度將不保留。</p><div><button id="confirm-no" class="secondary">繼續挑戰</button><button id="confirm-yes" class="primary">確定離開</button></div></dialog>
-<script src="data.js"></script><script src="engine.js?v=4"></script><script src="app.js?v=4"></script>
+<script src="data.js"></script><script src="engine.js?v=5"></script><script src="app.js?v=5"></script>
 </body></html>

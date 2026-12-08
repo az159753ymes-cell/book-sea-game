@@ -36,32 +36,36 @@
   class Game {
     constructor(now = () => performance.now(), random = Math.random) {
       this.now = now; this.random = random; this.phase = 'idle';
-      this.score = 0; this.index = 0; this.questions = []; this.reason = '';
+      this.score = 0; this.index = 0; this.questions = []; this.reason = ''; this.timeLeft = 0;
     }
     start(book) {
       if (!book.questions.length) throw new Error('沒有可用題目');
       this.book = book; this.questions = shuffled(book.questions, this.random);
       this.index = 0; this.score = 0; this.reason = '';
-      this.deadline = this.now() + 60000; this.phase = 'playing';
+      this.timeLeft = 60000; this.deadline = this.now() + this.timeLeft; this.phase = 'playing';
     }
     get question() { return this.questions[this.index]; }
-    get remaining() { return Math.max(0, this.deadline - this.now()); }
+    get remaining() { return this.phase === 'playing' ? Math.max(0, this.deadline - this.now()) : this.timeLeft; }
     tick() {
-      if (['playing', 'frozen', 'revealed'].includes(this.phase) && this.remaining <= 0) this.finish('時間到');
+      if (this.phase === 'playing' && this.remaining <= 0) this.finish('時間到');
       return this.phase;
     }
-    freeze() { this.tick(); if (this.phase === 'playing') this.phase = 'frozen'; }
+    freeze() {
+      this.tick();
+      if (this.phase === 'playing') { this.timeLeft = this.remaining; this.phase = 'frozen'; }
+    }
     reveal() { this.tick(); if (this.phase === 'frozen') this.phase = 'revealed'; }
     judge(correct) {
       this.tick(); if (this.phase !== 'revealed') return false;
       if (!correct) { this.finish('選手全數淘汰'); return true; }
       this.score++;
       if (this.index + 1 >= this.questions.length) this.finish('本書題目已答完');
-      else { this.index++; this.phase = 'playing'; }
+      else { this.index++; this.deadline = this.now() + this.timeLeft; this.phase = 'playing'; }
       return true;
     }
     finish(reason) {
       if (this.phase === 'ended') return;
+      this.timeLeft = this.remaining;
       this.reason = reason; this.phase = 'ended';
     }
   }

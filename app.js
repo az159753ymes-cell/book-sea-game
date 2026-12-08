@@ -37,7 +37,7 @@
   $('home').onclick=()=>{
     if(busy)return;
     const leave=()=>{game.finish('已離開');goDart();};
-    if(active())confirmAction('離開這一輪？','倒數會持續進行，本輪進度將不保留。','確定離開',leave,'繼續挑戰');
+    if(active())confirmAction('離開這一輪？','本輪進度將不保留。','確定離開',leave,'繼續挑戰');
     else goDart();
   };
   $('fullscreen').onclick=()=>{
@@ -207,13 +207,13 @@
       $('phase-hint').textContent='⚑ 舉旗就定格';
       actions.append(actionButton('⚑ 定格','primary',()=>{game.freeze();tone(420,.15);updateGame();}));
     }else if(p==='frozen'){
-      $('phase-hint').textContent='全員定格 · 不再移動';
+      $('phase-hint').textContent='全員定格 · 計時暫停';
       actions.append(actionButton('揭示答案','primary',()=>{game.reveal();updateGame();}));
     }else if(p==='revealed'){
       const q=game.question;
       [...$('quadrants').children].forEach((box,i)=>box.classList.add(i===q.answer?'correct':'incorrect'));
       $('answer-strip').textContent=`正解 ${'ABCD'[q.answer]}　`+(q.explanation?`解析／頁碼：${q.explanation}`:'');$('answer-strip').hidden=false;
-      $('phase-hint').textContent='答錯區淘汰';
+      $('phase-hint').textContent='答錯區淘汰 · 計時暫停';
       actions.append(actionButton('答對 ＋1 ／ 下一題','primary',()=>judge(true)),actionButton('答錯 ／ 結束','secondary',()=>judge(false)));
     }
   }
@@ -234,12 +234,14 @@
       show('result');tone(240,.5);return;
     }
     const left=Math.ceil(game.remaining/1000);
-    $('timer').replaceChildren(document.createTextNode(String(left)),Object.assign(document.createElement('small'),{textContent:'秒'}));
-    $('timer').classList.toggle('urgent',left<=10);$('time-fill').style.width=(game.remaining/600)+'%';
-    if(left!==lastSecond&&left<=5)tone(880,.08,.045);lastSecond=left;
+    const paused=game.phase!=='playing';
+    $('timer').replaceChildren(document.createTextNode(String(left)),Object.assign(document.createElement('small'),{textContent:paused?'暫停':'秒'}));
+    $('timer').classList.toggle('paused',paused);
+    $('timer').classList.toggle('urgent',!paused&&left<=10);$('time-fill').style.width=(game.remaining/600)+'%';
+    if(!paused&&left!==lastSecond&&left<=5)tone(880,.08,.045);lastSecond=left;
     if(lastPhase!==game.phase){renderPhase();lastPhase=game.phase;}
   }
-  $('eliminated').onclick=()=>confirmAction('三位選手已全數淘汰？','確認後結束本輪並保留目前得分；倒數持續進行。','結束本輪',()=>{game.tick();if(active())game.finish('選手全數淘汰');updateGame();},'繼續挑戰');
+  $('eliminated').onclick=()=>confirmAction('三位選手已全數淘汰？','確認後結束本輪並保留目前得分。','結束本輪',()=>{game.tick();if(active())game.finish('選手全數淘汰');updateGame();},'繼續挑戰');
   $('again').onclick=()=>goDart();
   document.addEventListener('visibilitychange',updateGame);
   window.addEventListener('beforeunload',e=>{if(active()){e.preventDefault();e.returnValue='';}});
